@@ -21,10 +21,16 @@ all-features = true
 # Shuffling: `shuffle` deals a random permutation of the deck.  Off by default
 # so the core crate stays dependency-free.
 rand = ["dep:rand"]
+# `Serialize` and `Deserialize` for the cards, hands, melds and value tables.
+serde = ["dep:serde"]
 
 [dependencies]
 rand = { version = "0.10", optional = true }
+serde = { version = "1", features = ["derive"], optional = true }
 thiserror = "2"
+
+[dev-dependencies]
+serde_json = "1"
 
 [profile.dev.package."*"]
 opt-level = 2

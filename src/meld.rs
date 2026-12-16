@@ -78,6 +78,7 @@ impl FromIterator<Color> for ColorSet {
 /// `Soldiers` must hold three or four colours; the functions of this module
 /// only ever produce such sets.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(::serde::Serialize, ::serde::Deserialize))]
 pub enum Meld {
     /// A lone general (將 / 帥)
     Single(Card),
@@ -144,6 +145,7 @@ impl fmt::Display for Meld {
 
 /// The value of each meld shape, a game's scoring table
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(::serde::Serialize, ::serde::Deserialize))]
 pub struct Values {
     /// A lone general
     pub single: u32,
@@ -255,6 +257,7 @@ pub fn locked_completions(hand: Hand, card: Card) -> Vec<Meld> {
 
 /// A hand laid out as melds
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(::serde::Serialize, ::serde::Deserialize))]
 pub struct Layout {
     /// Total value of the melds, minus the cost of the loose cards
     pub score: i32,

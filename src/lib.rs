@@ -5,6 +5,8 @@
 pub mod deck;
 pub mod hand;
 pub mod meld;
+#[cfg(feature = "serde")]
+mod serde;
 
 #[cfg(feature = "rand")]
 pub use deck::shuffle;
@@ -33,6 +35,7 @@ pub struct InvalidRank(pub char);
 /// is the encoding and display order of this crate, not a ranking: the
 /// games treat colours as equals.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(feature = "serde", derive(::serde::Serialize, ::serde::Deserialize))]
 #[repr(u8)]
 pub enum Color {
     /// 紅
@@ -111,6 +114,7 @@ impl TryFrom<char> for Color {
 /// As with [`Color`], the derived order only fixes the encoding of this
 /// crate.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(feature = "serde", derive(::serde::Serialize, ::serde::Deserialize))]
 #[repr(u8)]
 pub enum Rank {
     /// 將 / 帥

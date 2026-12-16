@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- A `serde` feature: `Serialize` and `Deserialize` for `Color`, `Rank`,
+  `Card`, `Hand`, `ColorSet`, `Meld`, `Values` and `Layout`.  A card is its
+  display form, `"紅帥"`, and reads back from that or `"RK"`; a hand is the
+  sequence of its cards and a colour set that of its colours, so no format
+  has to carry the `u128`.
+
 ## [0.1.1] - 2026-11-15
 
 ### Added

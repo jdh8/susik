@@ -36,6 +36,8 @@ soldiers.
 ## Feature flags
 
 - `rand`: shuffling the deck
+- `serde`: `Serialize` and `Deserialize` for the data types; a card is its
+  display form (`"紅帥"`), a hand the sequence of its cards
 
 ## Quick start
 
